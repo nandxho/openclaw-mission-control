@@ -1,0 +1,3 @@
+import Link from "next/link";
+const nav=["agents","chat","tasks","cron","usage","models","channels","memory","docs","doctor","terminal","security","tailscale"];
+export function AppShell({children}:{children:React.ReactNode}){return <div className='min-h-screen grid grid-cols-[220px_1fr]'><aside className='p-4 border-r border-zinc-800'><p className='font-semibold mb-3'>Mission Control</p><Link href='/' className='block text-sm py-1'>dashboard</Link>{nav.map(n=><Link key={n} href={`/${n}`} className='block text-sm py-1 text-zinc-400 hover:text-zinc-100'>{n}</Link>)}</aside><main className='p-6'>{children}</main></div>}

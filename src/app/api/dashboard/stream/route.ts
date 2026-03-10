@@ -1,0 +1,1 @@
+export async function GET(){ const enc=new TextEncoder(); return new Response(new ReadableStream({start(c){ c.enqueue(enc.encode(`data: ${JSON.stringify({ts:Date.now(),status:'ok'})}\n\n`)); c.close(); }}),{headers:{'Content-Type':'text/event-stream'}}); }
